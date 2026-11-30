@@ -20,3 +20,14 @@ export function loadGtm() {
   script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
   document.head.appendChild(script);
 }
+
+// Retrait du consentement : efface les cookies Google Analytics déjà déposés.
+export function deleteAnalyticsCookies() {
+  const parts = window.location.hostname.split(".");
+  const domains = ["", ...parts.map((_, i) => `; domain=.${parts.slice(i).join(".")}`)];
+  for (const cookie of document.cookie.split(";")) {
+    const name = cookie.split("=")[0].trim();
+    if (name !== "_ga" && !name.startsWith("_ga_")) continue;
+    for (const domain of domains) document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+  }
+}

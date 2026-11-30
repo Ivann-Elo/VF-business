@@ -1,9 +1,10 @@
 import { W } from "../components/WireframeUI";
 import { Breadcrumb } from "../components/layout/Breadcrumb";
 import { SecondaryHero } from "../components/layout/SecondaryHero";
-import { CONSENT_KEY } from "../consent";
+import { CONSENT_KEY, deleteAnalyticsCookies } from "../consent";
 const resetConsent = () => {
   localStorage.removeItem(CONSENT_KEY);
+  deleteAnalyticsCookies();
   window.location.reload();
 };
 
@@ -132,14 +133,15 @@ export function ConfidentialitePage() {
           <div className="space-y-4 text-sm text-neutral-400 leading-relaxed">
             <p>
               Ce site utilise des cookies techniques indispensables à son fonctionnement.
-              Si vous les acceptez, il charge également Google Tag Manager, un service de Google destiné
-              à la mesure d'audience. Votre navigateur contacte alors les serveurs de Google, qui reçoivent
+              Si vous les acceptez, il charge également Google Tag Manager, qui active Google Analytics
+              pour la mesure d'audience. Votre navigateur contacte alors les serveurs de Google, qui reçoivent
               notamment votre adresse IP. En cas de refus, ce service n'est pas chargé.
             </p>
             <div className="border border-gold/20 bg-noir-card mt-6">
               {[
                 ["Cookie de session", "Navigation et fonctionnement du site", "Session"],
                 ["Préférence cookies", "Mémorisation de votre choix de consentement", "13 mois"],
+                ["_ga, _ga_TW5JCR0SXG", "Mesure d'audience Google Analytics, après acceptation uniquement", "13 mois"],
               ].map(([name, purpose, duration], i, arr) => (
                 <div key={name as string} className={`flex flex-col md:flex-row gap-2 px-4 md:px-6 py-4 ${i < arr.length - 1 ? "border-b border-neutral-800" : ""}`}>
                   <span className="text-[11px] uppercase tracking-[0.15em] text-gold/80 md:w-48 shrink-0">{name}</span>
