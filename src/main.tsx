@@ -1,3 +1,4 @@
+import { CONSENT_KEY, loadGtm } from "./consent";
 
   import { createRoot } from "react-dom/client";
   import App from "./App.tsx";
@@ -5,3 +6,5 @@
 
   createRoot(document.getElementById("root")!).render(<App />);
   
+
+if (localStorage.getItem(CONSENT_KEY) === "accepted") loadGtm();

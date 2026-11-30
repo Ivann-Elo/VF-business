@@ -1,8 +1,9 @@
 import { W } from "../components/WireframeUI";
 import { Breadcrumb } from "../components/layout/Breadcrumb";
 import { SecondaryHero } from "../components/layout/SecondaryHero";
+import { CONSENT_KEY } from "../consent";
 const resetConsent = () => {
-  localStorage.removeItem("vf_cookie_consent");
+  localStorage.removeItem(CONSENT_KEY);
   window.location.reload();
 };
 
@@ -40,7 +41,7 @@ export function ConfidentialitePage() {
             <ul className="space-y-3 mt-4">
               {[
                 ["✦", "Formulaire de devis", "Nom, prénom, téléphone, email, détails du trajet souhaité"],
-                ["✦", "Navigation", "Données de navigation anonymisées (cookies techniques uniquement)"],
+                ["✦", "Navigation", "Cookies techniques et, avec votre accord, données de mesure d'audience"],
                 ["✦", "Contact direct", "Informations transmises lors d'un appel ou message WhatsApp"],
               ].map(([icon, title, desc]) => (
                 <li key={title as string} className="flex items-start gap-4 border border-neutral-800 bg-noir-card px-4 md:px-5 py-4">
@@ -130,8 +131,10 @@ export function ConfidentialitePage() {
           <h2 className="font-serif text-2xl md:text-3xl text-white mb-6">Gestion des cookies</h2>
           <div className="space-y-4 text-sm text-neutral-400 leading-relaxed">
             <p>
-              Ce site utilise uniquement des cookies techniques indispensables au bon fonctionnement du site.
-              Aucun cookie publicitaire ou de traçage tiers n'est utilisé.
+              Ce site utilise des cookies techniques indispensables à son fonctionnement.
+              Si vous les acceptez, il charge également Google Tag Manager, un service de Google destiné
+              à la mesure d'audience. Votre navigateur contacte alors les serveurs de Google, qui reçoivent
+              notamment votre adresse IP. En cas de refus, ce service n'est pas chargé.
             </p>
             <div className="border border-gold/20 bg-noir-card mt-6">
               {[
@@ -156,7 +159,7 @@ export function ConfidentialitePage() {
 
         <div className="gold-divider" />
         <p className="text-[11px] text-neutral-600 text-center tracking-[0.2em] uppercase">
-          Dernière mise à jour : juin 2026
+          Dernière mise à jour : novembre 2026
         </p>
 
       </section>

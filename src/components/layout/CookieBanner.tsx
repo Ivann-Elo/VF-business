@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
 import type { Page } from "../../types";
+import { CONSENT_KEY, loadGtm } from "../../consent";
 
 export function CookieBanner({ onNav }: { onNav: (p: Page) => void }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!localStorage.getItem("vf_cookie_consent")) setVisible(true);
+    if (!localStorage.getItem(CONSENT_KEY)) setVisible(true);
   }, []);
 
-  const accept = () => { localStorage.setItem("vf_cookie_consent", "accepted"); setVisible(false); };
-  const refuse = () => { localStorage.setItem("vf_cookie_consent", "refused");  setVisible(false); };
+  const accept = () => { localStorage.setItem(CONSENT_KEY, "accepted"); loadGtm(); setVisible(false); };
+  const refuse = () => { localStorage.setItem(CONSENT_KEY, "refused");  setVisible(false); };
 
   if (!visible) return null;
 
@@ -40,7 +41,7 @@ export function CookieBanner({ onNav }: { onNav: (p: Page) => void }) {
           {/* Texte */}
           <p className="text-xs text-neutral-400 leading-relaxed mb-6">
             Nous utilisons des cookies techniques pour assurer le bon fonctionnement du site.
-            Aucun cookie publicitaire n'est utilisé.{" "}
+            Avec votre accord, nous chargeons aussi Google Tag Manager à des fins de mesure d'audience.{" "}
             <button
               onClick={() => { onNav("confidentialite"); setVisible(false); }}
               className="text-gold underline hover:text-gold-light transition-colors"
