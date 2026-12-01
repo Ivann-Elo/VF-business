@@ -41,7 +41,7 @@ export function CookieBanner({ onNav }: { onNav: (p: Page) => void }) {
           {/* Texte */}
           <p className="text-xs text-neutral-400 leading-relaxed mb-6">
             Nous utilisons des cookies techniques pour assurer le bon fonctionnement du site.
-            Avec votre accord, nous chargeons aussi Google Tag Manager à des fins de mesure d'audience.{" "}
+            Avec votre accord, nous chargeons aussi Google Tag Manager pour mesurer l'audience et l'efficacité de nos publicités Google Ads.{" "}
             <button
               onClick={() => { onNav("confidentialite"); setVisible(false); }}
               className="text-gold underline hover:text-gold-light transition-colors"

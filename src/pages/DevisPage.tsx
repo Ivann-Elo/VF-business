@@ -1,5 +1,6 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { trackReservation } from "../consent";
 import { toast } from "sonner";
 import { W } from "../components/WireframeUI";
 import { Breadcrumb } from "../components/layout/Breadcrumb";
@@ -175,6 +176,7 @@ export function DevisPage({ onNav }: { onNav: (p: Page) => void }) {
         },
         PUBLIC_KEY,
       );
+      trackReservation();
       setSentName(fields.firstName);
       setRecap(
         [

@@ -42,7 +42,7 @@ export function ConfidentialitePage() {
             <ul className="space-y-3 mt-4">
               {[
                 ["✦", "Formulaire de devis", "Nom, prénom, téléphone, email, détails du trajet souhaité"],
-                ["✦", "Navigation", "Cookies techniques et, avec votre accord, données de mesure d'audience"],
+                ["✦", "Navigation", "Cookies techniques et, avec votre accord, données de mesure d'audience et publicitaire"],
                 ["✦", "Contact direct", "Informations transmises lors d'un appel ou message WhatsApp"],
               ].map(([icon, title, desc]) => (
                 <li key={title as string} className="flex items-start gap-4 border border-neutral-800 bg-noir-card px-4 md:px-5 py-4">
@@ -68,6 +68,7 @@ export function ConfidentialitePage() {
                 "Assurer la prestation de transport commandée",
                 "Vous contacter pour confirmer les détails de votre trajet",
                 "Améliorer la qualité de notre service",
+                "Mesurer l'efficacité de nos publicités, avec votre accord",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="text-gold shrink-0">◆</span>
@@ -134,7 +135,7 @@ export function ConfidentialitePage() {
             <p>
               Ce site utilise des cookies techniques indispensables à son fonctionnement.
               Si vous les acceptez, il charge également Google Tag Manager, qui active Google Analytics
-              pour la mesure d'audience. Votre navigateur contacte alors les serveurs de Google, qui reçoivent
+              pour la mesure d'audience et Google Ads pour savoir si une publicité a conduit à une demande de devis. Votre navigateur contacte alors les serveurs de Google, qui reçoivent
               notamment votre adresse IP. En cas de refus, ce service n'est pas chargé.
             </p>
             <div className="border border-gold/20 bg-noir-card mt-6">
@@ -142,6 +143,7 @@ export function ConfidentialitePage() {
                 ["Cookie de session", "Navigation et fonctionnement du site", "Session"],
                 ["Préférence cookies", "Mémorisation de votre choix de consentement", "13 mois"],
                 ["_ga, _ga_TW5JCR0SXG", "Mesure d'audience Google Analytics, après acceptation uniquement", "13 mois"],
+                ["_gcl_au, _gcl_aw", "Mesure des conversions Google Ads, après acceptation uniquement", "3 mois"],
               ].map(([name, purpose, duration], i, arr) => (
                 <div key={name as string} className={`flex flex-col md:flex-row gap-2 px-4 md:px-6 py-4 ${i < arr.length - 1 ? "border-b border-neutral-800" : ""}`}>
                   <span className="text-[11px] uppercase tracking-[0.15em] text-gold/80 md:w-48 shrink-0">{name}</span>
@@ -161,7 +163,7 @@ export function ConfidentialitePage() {
 
         <div className="gold-divider" />
         <p className="text-[11px] text-neutral-600 text-center tracking-[0.2em] uppercase">
-          Dernière mise à jour : novembre 2026
+          Dernière mise à jour : décembre 2026
         </p>
 
       </section>
