@@ -176,6 +176,23 @@ export function DevisPage({ onNav }: { onNav: (p: Page) => void }) {
         },
         PUBLIC_KEY,
       );
+      // Notification WhatsApp : ne bloque jamais la confirmation au client
+      fetch("/notify-whatsapp.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pickup: fields.pickup, destination: fields.destination,
+          date: fields.date, time: fields.time,
+          passengers: fields.passengers, luggage: fields.luggage,
+          trip_type: trajet === 0 ? "Trajet simple" : "Aller-retour",
+          children: hasChildren ? (fields.childrenAges || "Oui") : "Non",
+          pets: hasPets ? (petSizes.join(", ") || "Oui") : "Non",
+          special_request: fields.specialRequest,
+          first_name: fields.firstName, last_name: fields.lastName,
+          phone: fields.phone, email: fields.email, message: fields.message,
+          website: "",
+        }),
+      }).catch(() => {});
       trackReservation();
       setSentName(fields.firstName);
       setRecap(
