@@ -1,6 +1,6 @@
 // Génère après le build un fichier HTML par page (contenu + métadonnées), robots.txt et sitemap.xml.
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
-import { render, ROUTES, NOT_FOUND, SITE_URL } from "../dist-ssr/entry-server.js";
+import { render, ROUTES, ZONES, NOT_FOUND, SITE_URL } from "../dist-ssr/entry-server.js";
 
 const template = readFileSync("dist/index.html", "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -16,7 +16,16 @@ const business = {
   email: "contact@vtc-vfbusiness.fr",
   logo: `${SITE_URL}/images/apple-touch-icon.png`,
   image: `${SITE_URL}/images/og.jpg`,
-  areaServed: ["Nice", "Cannes", "Monaco", "Antibes", "Saint-Tropez", "Toulon", "Marseille"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Roquebrune-sur-Argens",
+    postalCode: "83520",
+    addressCountry: "FR",
+  },
+  areaServed: [
+    ...Object.values(ZONES).map((z) => ({ "@type": z.isDepartement ? "AdministrativeArea" : "City", name: z.name })),
+    { "@type": "City", name: "Monaco" },
+  ],
   openingHours: "Mo-Su 00:00-23:59",
 };
 

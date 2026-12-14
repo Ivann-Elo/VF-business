@@ -9,7 +9,7 @@ const Card = ({ children, className = "" }: any) => (
 );
 
 const services = [
-  { i: "✈", t: "Transferts Aéroports & Gares", d: "Prise en charge à Nice, Marseille, Toulon et toutes gares SNCF de la région avec suivi de vol en temps réel." },
+  { i: "✈", t: "Transferts Aéroports & Gares", d: "Prise en charge aux aéroports de Nice et Toulon-Hyères et dans toutes les gares SNCF du Var et des Alpes-Maritimes, avec suivi de vol en temps réel." },
   { i: "🌍", t: "Déplacements toutes distances", d: "Trajets longue distance avec confort optimal. (Siège enfant sur demande)." },
   { i: "♦", t: "Mise à disposition", d: "À l'heure ou à la journée pour vos rendez-vous professionnels (minimum 4h)." },
   { i: "☾", t: "Transport soirées, mariages, Galas & événements", d: "Service nocturne sécurisé pour vos soirées, galas et événements privés." },

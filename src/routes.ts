@@ -1,17 +1,21 @@
 import type { Page } from "./types";
+import { ZONES, ZONE_IDS, type ZoneId } from "./zones";
 
 export const SITE_URL = "https://vtc-vfbusiness.fr";
 
 export const ROUTES: Record<Exclude<Page, "not-found">, { path: string; title: string; description: string }> = {
+  ...(Object.fromEntries(
+    ZONE_IDS.map((id) => [id, { path: `/${id}`, title: ZONES[id].title, description: ZONES[id].description }]),
+  ) as Record<ZoneId, { path: string; title: string; description: string }>),
   home: {
     path: "/",
-    title: "Chauffeur privé VTC à Nice, Cannes et Monaco | VF Business",
-    description: "Chauffeur privé VTC sur la Côte d'Azur : transferts aéroport et gare, mise à disposition, soirées et événements. Devis en moins de 24 h, disponible 24h/7j.",
+    title: "Chauffeur privé VTC Nice, Cannes, Toulon et Saint-Tropez",
+    description: "Chauffeur privé VTC dans le Var et les Alpes-Maritimes : aéroports, gares, mise à disposition, soirées. Devis en moins de 24 h, disponible 24h/7j.",
   },
   services: {
     path: "/services",
     title: "Transferts aéroport et mise à disposition | VF Business",
-    description: "Transferts Nice, Marseille et Toulon, longues distances, mise à disposition, mariages, galas et transport professionnel avec chauffeur privé.",
+    description: "Transferts aéroports de Nice et Toulon-Hyères, longues distances, mise à disposition, mariages, galas et transport professionnel avec chauffeur privé.",
   },
   vehicule: {
     path: "/vehicule",

@@ -14,6 +14,8 @@ import { MentionsLegalesPage } from "./pages/MentionsLegalesPage";
 import { ConfidentialitePage } from "./pages/ConfidentialitePage";
 import { CGVPage } from "./pages/CGVPage";
 import { CookieBanner } from "./components/layout/CookieBanner";
+import { ZonePage } from "./pages/ZonePage";
+import { isZone } from "./zones";
 import type { Page } from "./types";
 
 export default function App({ initialPath }: { initialPath: string }) {
@@ -39,6 +41,7 @@ export default function App({ initialPath }: { initialPath: string }) {
   };
 
   const renderPage = () => {
+    if (isZone(page)) return <ZonePage key={page} id={page} onNav={handleNav} />;
     switch (page) {
       case "home":              return <HomePage onNav={handleNav} />;
       case "services":          return <ServicesPage onNav={handleNav} />;

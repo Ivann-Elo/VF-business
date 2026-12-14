@@ -82,10 +82,10 @@ export function AboutPage({ onNav }: { onNav: (p: Page) => void }) {
         <div className="text-center mb-10">
           <W.SectionLabel>Zone d'intervention</W.SectionLabel>
           <h2 className="font-serif text-3xl text-white mb-3">Côte d'Azur & au-delà</h2>
-          <p className="text-sm text-neutral-400">Toutes distances dans le sud de la France</p>
+          <p className="text-sm text-neutral-400">Le Var et les Alpes-Maritimes, et toutes distances sur demande</p>
         </div>
         <div className="flex flex-wrap gap-3 justify-center max-w-3xl mx-auto">
-          {["Nice", "Cannes", "Monaco", "Marseille", "Toulon", "Antibes", "Saint-Tropez", "Toutes distances"].map((t) => (
+          {["Nice", "Cannes", "Monaco", "Toulon", "Antibes", "Saint-Tropez", "Toutes distances"].map((t) => (
             <W.Tag key={t}>{t}</W.Tag>
           ))}
         </div>

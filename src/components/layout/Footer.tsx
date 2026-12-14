@@ -1,5 +1,8 @@
 import { PageLink } from "../PageLink";
+import { DEPARTEMENTS, ZONES, ZONE_IDS } from "../../zones";
 import type { Page } from "../../types";
+
+const zones = [...DEPARTEMENTS, ...ZONE_IDS.filter((id) => !ZONES[id].isDepartement)];
 
 export function Footer({ onNav }: { onNav: (p: Page) => void }) {
   return (
@@ -36,6 +39,15 @@ export function Footer({ onNav }: { onNav: (p: Page) => void }) {
           <a href="mailto:contact@vtc-vfbusiness.fr" className="text-neutral-300 hover:text-gold transition-colors">
             contact@vtc-vfbusiness.fr
           </a>
+        </div>
+
+        {/* Zones */}
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-[11px]">
+          {zones.map((id) => (
+            <PageLink key={id} to={id} onNav={onNav} className="hover:text-gold transition-colors">
+              VTC {ZONES[id].name}
+            </PageLink>
+          ))}
         </div>
 
         {/* Légal */}
@@ -107,6 +119,14 @@ export function Footer({ onNav }: { onNav: (p: Page) => void }) {
             </ul>
           </div>
 
+        </div>
+
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-[11px] mb-6">
+          {zones.map((id) => (
+            <PageLink key={id} to={id} onNav={onNav} className="hover:text-gold transition-colors">
+              Chauffeur privé {ZONES[id].name}
+            </PageLink>
+          ))}
         </div>
 
         <div className="gold-divider mb-5" />

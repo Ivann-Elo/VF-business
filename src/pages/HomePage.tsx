@@ -1,5 +1,7 @@
 import { PageLink } from "../components/PageLink";
 import { W } from "../components/WireframeUI";
+import { ZoneLinks } from "../components/ZoneLinks";
+import { DEPARTEMENTS, ZONE_IDS, ZONES } from "../zones";
 import { CtaBanner } from "../components/layout/CtaBanner";
 import type { Page } from "../types";
 
@@ -15,7 +17,7 @@ const reassur = [
 ];
 
 const services = [
-  { icon: "✈", t: "Transferts aéroports", d: "Nice, Marseille, Toulon et toutes gares SNCF de la région." },
+  { icon: "✈", t: "Transferts aéroports", d: "Nice, Toulon-Hyères et toutes gares SNCF du Var et des Alpes-Maritimes." },
   { icon: "♦", t: "Mise à disposition", d: "À l'heure ou la journée pour vos rendez-vous d'affaires." },
   { icon: "☾", t: "Soirées & événements", d: "Service nocturne sécurisé pour vos galas et soirées privées." },
 ];
@@ -56,7 +58,7 @@ export function HomePage({ onNav }: { onNav: (p: Page) => void }) {
                 <span className="gold-text-gradient italic">sur la Côte d'Azur</span>
               </h1>
               <p className="text-base md:text-lg text-neutral-300 mb-8 leading-relaxed max-w-xl">
-                Transferts, mise à disposition et déplacements <strong>Bouches-du-Rhône, PACA et Alpes-Maritimes</strong>.
+                Transferts, mise à disposition et déplacements <strong>dans le Var et les Alpes-Maritimes</strong>.
                 Une prestation d'exception pour une clientèle exigeante.
               </p>
               <div className="flex flex-col md:flex-row gap-3">
@@ -166,10 +168,12 @@ export function HomePage({ onNav }: { onNav: (p: Page) => void }) {
           <h2 className="font-serif text-2xl md:text-3xl text-white">Toute la Côte d'Azur & au-delà</h2>
         </div>
         <div className="flex flex-wrap gap-3 justify-center max-w-3xl mx-auto">
-          {["Aéroport Nice Côte d'Azur", "Aéroport Marseille Provence", "Aéroport Toulon-Hyères", "Gares SNCF", "Monaco", "Cannes", "Saint-Tropez"].map((t) => (
+          {["Aéroport Nice Côte d'Azur", "Aéroport Toulon-Hyères", "Gares SNCF", "Monaco"].map((t) => (
             <W.Tag key={t}>{t}</W.Tag>
           ))}
         </div>
+        <h3 className="font-serif text-lg text-white text-center mt-10 mb-5">Votre chauffeur privé dans le Var et les Alpes-Maritimes</h3>
+        <ZoneLinks ids={[...DEPARTEMENTS, ...ZONE_IDS.filter((id) => !ZONES[id].isDepartement)]} onNav={onNav} />
       </section>
 
       <CtaBanner onNav={onNav} />
