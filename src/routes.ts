@@ -9,7 +9,7 @@ export const ROUTES: Record<Exclude<Page, "not-found">, { path: string; title: s
   ) as Record<ZoneId, { path: string; title: string; description: string }>),
   home: {
     path: "/",
-    title: "Chauffeur privé VTC Nice, Cannes, Toulon et Saint-Tropez",
+    title: "VTC Var et Côte d'Azur : Fréjus, Nice, Cannes, Toulon",
     description: "Chauffeur privé VTC dans le Var et les Alpes-Maritimes : aéroports, gares, mise à disposition, soirées. Devis en moins de 24 h, disponible 24h/7j.",
   },
   services: {
