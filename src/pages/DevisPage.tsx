@@ -287,7 +287,7 @@ export function DevisPage({ onNav }: { onNav: (p: Page) => void }) {
                     </div>
                   </div>
 
-                  <W.Input label="Mise à disposition* | Temps d'attente"
+                  <W.Input label="Mise à disposition | Temps d'attente"
                     placeholder="Saisissez le nombre d'heures souhaité (minimum 4h)"
                     value={fields.duration} onChange={set("duration")} />
                   <p className="text-[11px] text-neutral-500 italic">* Champs obligatoires · Mise à disposition minimum 4h.</p>
