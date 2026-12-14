@@ -1,3 +1,4 @@
+import { PageLink } from "../components/PageLink";
 import { W } from "../components/WireframeUI";
 import { Breadcrumb } from "../components/layout/Breadcrumb";
 import { SecondaryHero } from "../components/layout/SecondaryHero";
@@ -25,7 +26,7 @@ export function VehiculePage({ onNav }: { onNav: (p: Page) => void }) {
     <main className="bg-noir">
       <Breadcrumb items={["Accueil", "Véhicule"]} />
       <SecondaryHero
-        image="/images/coteAzurByNight.jpg"
+        image="/images/coteAzurByNight.webp"
         title="BYD Seal U"
         subtitle="Le véhicule premium pensé pour le voyage confortable, courte et longue distance"
       />
@@ -71,13 +72,13 @@ export function VehiculePage({ onNav }: { onNav: (p: Page) => void }) {
           ))}
         </div>
         <div className="text-center mt-12">
-          <button onClick={() => onNav("devis")} className="btn-gold px-10 py-4 text-xs uppercase">
+          <PageLink to="devis" onNav={onNav} className="inline-block text-center btn-gold px-10 py-4 text-xs uppercase">
             Réserver ce véhicule
-          </button>
+          </PageLink>
         </div>
       </section>
 
-      <CtaBanner onCta={() => onNav("devis")} />
+      <CtaBanner onNav={onNav} />
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import { PageLink } from "../components/PageLink";
 import { W } from "../components/WireframeUI";
 import { Breadcrumb } from "../components/layout/Breadcrumb";
 import { SecondaryHero } from "../components/layout/SecondaryHero";
@@ -21,7 +22,7 @@ export function AboutPage({ onNav }: { onNav: (p: Page) => void }) {
     <main className="bg-noir">
       <Breadcrumb items={["Accueil", "À propos"]} />
       <SecondaryHero
-        image="/images/coteAzurByNight.jpg"
+        image="/images/coteAzurByNight.webp"
         title="À propos de VF Business"
         subtitle="Une exigence — faire de chaque trajet une expérience inoubliable"
       />
@@ -51,9 +52,9 @@ export function AboutPage({ onNav }: { onNav: (p: Page) => void }) {
               Quelle que soit la nature du déplacement, notre philosophie reste la même : offrir à chaque passager une <strong className="text-neutral-200">expérience sereine, personnalisée et irréprochable</strong>.
             </p>
             <div className="gold-divider w-24 mb-6" />
-            <button onClick={() => onNav("services")} className="btn-outline-gold px-6 py-3 text-xs uppercase">
+            <PageLink to="services" onNav={onNav} className="inline-block text-center btn-outline-gold px-6 py-3 text-xs uppercase">
               Découvrir nos services
-            </button>
+            </PageLink>
           </div>
         </div>
       </section>
@@ -107,7 +108,7 @@ export function AboutPage({ onNav }: { onNav: (p: Page) => void }) {
         </div>
       </section>
 
-      <CtaBanner onCta={() => onNav("devis")} />
+      <CtaBanner onNav={onNav} />
     </main>
   );
 }

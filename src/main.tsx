@@ -4,7 +4,7 @@ import { CONSENT_KEY, deleteAnalyticsCookies, loadGtm } from "./consent";
   import App from "./App.tsx";
   import "./styles/index.css";
 
-  createRoot(document.getElementById("root")!).render(<App />);
+  createRoot(document.getElementById("root")!).render(<App initialPath={window.location.pathname} />);
   
 
 // Sans consentement, on efface aussi les cookies que GA aurait réécrits pendant le rechargement.

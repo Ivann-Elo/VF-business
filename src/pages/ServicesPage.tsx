@@ -1,3 +1,4 @@
+import { PageLink } from "../components/PageLink";
 import { Breadcrumb } from "../components/layout/Breadcrumb";
 import { SecondaryHero } from "../components/layout/SecondaryHero";
 import { CtaBanner } from "../components/layout/CtaBanner";
@@ -23,7 +24,7 @@ export function ServicesPage({ onNav }: { onNav: (p: Page) => void }) {
     <main className="bg-noir">
       <Breadcrumb items={["Accueil", "Services"]} />
       <SecondaryHero
-        image="/images/coteAzurByNight.jpg"
+        image="/images/coteAzurByNight.webp"
         title="Nos services"
         subtitle="Des prestations d'exception pour répondre à toutes vos exigences de mobilité"
       />
@@ -35,14 +36,14 @@ export function ServicesPage({ onNav }: { onNav: (p: Page) => void }) {
               <div className="gold-divider w-12 mb-4" />
               <h3 className="font-serif text-lg text-white mb-3">{s.t}</h3>
               <p className="text-xs text-neutral-400 mb-6 flex-1 leading-relaxed">{s.d}</p>
-              <button onClick={() => onNav("devis")} className="btn-gold px-5 py-2.5 text-[11px] uppercase self-start">
+              <PageLink to="devis" onNav={onNav} className="btn-gold px-5 py-2.5 text-[11px] uppercase self-start">
                 Demander un devis
-              </button>
+              </PageLink>
             </Card>
           ))}
         </div>
       </section>
-      <CtaBanner onCta={() => onNav("devis")} />
+      <CtaBanner onNav={onNav} />
     </main>
   );
 }

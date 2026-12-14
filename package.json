@@ -4,9 +4,9 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "dev": "vite",
-    "deploy": "vite build && rsync -avz --delete --chmod=D755,F644 dist/ su22037@access-5020874879.webspace-host.com:/home/www/public/"
+    "deploy": "npm run build && rsync -avz --delete --chmod=D755,F644 dist/ su22037@access-5020874879.webspace-host.com:/home/www/public/"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

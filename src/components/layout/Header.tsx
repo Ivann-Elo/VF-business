@@ -1,3 +1,4 @@
+import { PageLink } from "../PageLink";
 import { useState } from "react";
 import type { Page } from "../../types";
 
@@ -18,17 +19,17 @@ export function Header({
   return (
     <header className="sticky top-0 z-20 bg-noir/95 backdrop-blur-md border-b border-gold/20">
       <div className="flex items-center justify-between px-4 md:px-10 py-4">
-        <button onClick={() => onNav("home")} className="flex items-center gap-3">
+        <PageLink to="home" onNav={onNav} className="flex items-center gap-3">
           <div className="h-20 flex items-center justify-center">
-            <img src="/images/IconeVFBusinessS.png" alt="VF Business" className="h-full w-auto object-contain" />
+            <img src="/images/logo.webp" alt="VF Business" className="h-full w-auto object-contain" />
           </div>
-        </button>
+        </PageLink>
 
         <nav className="hidden md:flex gap-8">
           {links.map((l) => (
-            <button
+            <PageLink
               key={l.id}
-              onClick={() => onNav(l.id)}
+              to={l.id} onNav={onNav}
               className={`text-xs uppercase tracking-[0.2em] transition-colors relative py-2 ${
                 current === l.id ? "text-gold" : "text-neutral-300 hover:text-gold"
               }`}
@@ -37,16 +38,16 @@ export function Header({
               {current === l.id && (
                 <span className="absolute -bottom-1 left-0 right-0 h-px bg-gold" />
               )}
-            </button>
+            </PageLink>
           ))}
         </nav>
 
-        <button
-          onClick={() => onNav("devis")}
+        <PageLink
+          to="devis" onNav={onNav}
           className="hidden md:inline-flex btn-gold px-5 py-2.5 text-xs uppercase"
         >
           Demander un devis
-        </button>
+        </PageLink>
 
         <button
           onClick={() => setOpen(!open)}
@@ -60,26 +61,20 @@ export function Header({
       {open && (
         <div className="md:hidden border-t border-gold/20 bg-noir-soft">
           {links.map((l) => (
-            <button
+            <PageLink
               key={l.id}
-              onClick={() => {
-                onNav(l.id);
-                setOpen(false);
-              }}
+              to={l.id} onNav={onNav} onClick={() => setOpen(false)}
               className="block w-full text-left px-5 py-4 text-xs uppercase tracking-[0.2em] text-neutral-300 border-b border-neutral-800 hover:text-gold"
             >
               {l.label}
-            </button>
+            </PageLink>
           ))}
-          <button
-            onClick={() => {
-              onNav("devis");
-              setOpen(false);
-            }}
+          <PageLink
+            to="devis" onNav={onNav} onClick={() => setOpen(false)}
             className="block w-full text-left px-5 py-4 text-xs uppercase tracking-[0.2em] gold-gradient text-noir"
           >
             Demander un devis
-          </button>
+          </PageLink>
         </div>
       )}
     </header>

@@ -1,3 +1,4 @@
+import { PageLink } from "../PageLink";
 import { useState, useEffect } from "react";
 import type { Page } from "../../types";
 import { CONSENT_KEY, loadGtm } from "../../consent";
@@ -42,12 +43,12 @@ export function CookieBanner({ onNav }: { onNav: (p: Page) => void }) {
           <p className="text-xs text-neutral-400 leading-relaxed mb-6">
             Nous utilisons des cookies techniques pour assurer le bon fonctionnement du site.
             Avec votre accord, nous chargeons aussi Google Tag Manager pour mesurer l'audience et l'efficacité de nos publicités Google Ads.{" "}
-            <button
-              onClick={() => { onNav("confidentialite"); setVisible(false); }}
+            <PageLink
+              to="confidentialite" onNav={onNav} onClick={() => setVisible(false)}
               className="text-gold underline hover:text-gold-light transition-colors"
             >
               Politique de confidentialité
-            </button>
+            </PageLink>
           </p>
 
           {/* Boutons */}

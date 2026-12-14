@@ -1,3 +1,4 @@
+import { PageLink } from "../components/PageLink";
 import { W } from "../components/WireframeUI";
 import { CtaBanner } from "../components/layout/CtaBanner";
 import type { Page } from "../types";
@@ -34,7 +35,7 @@ export function HomePage({ onNav }: { onNav: (p: Page) => void }) {
       {/* Hero */}
       <section className="relative">
         <div className="relative w-full h-[70vh] min-h-[500px] overflow-hidden">
-          <img src="/images/coteAzurByNight.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+          <img src="/images/coteAzurByNight.webp" alt="" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/50" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black/80" />
           <div className="absolute inset-0 opacity-30" style={{
@@ -59,12 +60,12 @@ export function HomePage({ onNav }: { onNav: (p: Page) => void }) {
                 Une prestation d'exception pour une clientèle exigeante.
               </p>
               <div className="flex flex-col md:flex-row gap-3">
-                <button onClick={() => onNav("devis")} className="btn-gold px-8 py-4 text-xs uppercase">
+                <PageLink to="devis" onNav={onNav} className="inline-block text-center btn-gold px-8 py-4 text-xs uppercase">
                   Demander un devis
-                </button>
-                <button onClick={() => onNav("services")} className="btn-outline-gold px-8 py-4 text-xs uppercase">
+                </PageLink>
+                <PageLink to="services" onNav={onNav} className="inline-block text-center btn-outline-gold px-8 py-4 text-xs uppercase">
                   Nos services
-                </button>
+                </PageLink>
               </div>
             </div>
           </div>
@@ -100,23 +101,23 @@ export function HomePage({ onNav }: { onNav: (p: Page) => void }) {
               <div className="gold-divider w-12 mb-4" />
               <h3 className="font-serif text-xl text-white mb-3">{s.t}</h3>
               <p className="text-sm text-neutral-400 mb-6 leading-relaxed">{s.d}</p>
-              <button onClick={() => onNav("services")} className="text-xs uppercase tracking-[0.2em] text-gold hover:text-gold-light flex items-center gap-2">
+              <PageLink to="services" onNav={onNav} className="text-xs uppercase tracking-[0.2em] text-gold hover:text-gold-light flex items-center gap-2">
                 En savoir plus <span>→</span>
-              </button>
+              </PageLink>
             </Card>
           ))}
         </div>
         <div className="text-center mt-10">
-          <button onClick={() => onNav("services")} className="btn-outline-gold px-8 py-3 text-xs uppercase">
+          <PageLink to="services" onNav={onNav} className="inline-block text-center btn-outline-gold px-8 py-3 text-xs uppercase">
             Voir tous les services
-          </button>
+          </PageLink>
         </div>
       </section>
 
       {/* Véhicule */}
       <section className="px-4 md:px-10 py-20 bg-noir">
         <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center`}>
-          <W.Img src="/images/BYD_VF.png" className="rounded-lg w-full aspect-[4/3]" label="BYD Seal U" />
+          <W.Img src="/images/BYD_VF.webp" className="rounded-lg w-full aspect-[4/3]" label="BYD Seal U, véhicule avec chauffeur VF Business" />
           <div>
             <W.SectionLabel>Notre véhicule</W.SectionLabel>
             <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">
@@ -133,9 +134,9 @@ export function HomePage({ onNav }: { onNav: (p: Page) => void }) {
                 </li>
               ))}
             </ul>
-            <button onClick={() => onNav("vehicule")} className="btn-outline-gold px-6 py-3 text-xs uppercase">
+            <PageLink to="vehicule" onNav={onNav} className="inline-block text-center btn-outline-gold px-6 py-3 text-xs uppercase">
               Détails du véhicule
-            </button>
+            </PageLink>
           </div>
         </div>
       </section>
@@ -162,7 +163,7 @@ export function HomePage({ onNav }: { onNav: (p: Page) => void }) {
       <section className="px-4 md:px-10 py-16 bg-noir border-y border-gold/20">
         <div className="text-center mb-8">
           <W.SectionLabel>Zone d'intervention</W.SectionLabel>
-          <h3 className="font-serif text-2xl md:text-3xl text-white">Toute la Côte d'Azur & au-delà</h3>
+          <h2 className="font-serif text-2xl md:text-3xl text-white">Toute la Côte d'Azur & au-delà</h2>
         </div>
         <div className="flex flex-wrap gap-3 justify-center max-w-3xl mx-auto">
           {["Aéroport Nice Côte d'Azur", "Aéroport Marseille Provence", "Aéroport Toulon-Hyères", "Gares SNCF", "Monaco", "Cannes", "Saint-Tropez"].map((t) => (
@@ -171,7 +172,7 @@ export function HomePage({ onNav }: { onNav: (p: Page) => void }) {
         </div>
       </section>
 
-      <CtaBanner onCta={() => onNav("devis")} />
+      <CtaBanner onNav={onNav} />
     </main>
   );
 }

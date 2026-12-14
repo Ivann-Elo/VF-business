@@ -1,3 +1,4 @@
+import { PageLink } from "../PageLink";
 import type { Page } from "../../types";
 
 export function Footer({ onNav }: { onNav: (p: Page) => void }) {
@@ -10,20 +11,20 @@ export function Footer({ onNav }: { onNav: (p: Page) => void }) {
         {/* Logo */}
         <div className="flex flex-col items-center gap-2">
         <div className="h-20 flex items-center justify-center">
-            <img src="/images/IconeVFBusinessS.png" alt="VF Business" className="h-full w-auto object-contain" />
+            <img src="/images/logo.webp" alt="VF Business" className="h-full w-auto object-contain" />
           </div>
         </div>
 
         {/* Navigation */}
         <div className="flex flex-wrap justify-center gap-x-5 gap-y-3 text-[11px] uppercase tracking-[0.15em]">
           {(["Accueil", "Services", "Véhicule", "À propos"] as const).map((label, i) => (
-            <button
+            <PageLink
               key={label}
-              onClick={() => onNav((["home", "services", "vehicule", "about"] as Page[])[i])}
+              to={(["home", "services", "vehicule", "about"] as Page[])[i]} onNav={onNav}
               className="text-neutral-400 hover:text-gold transition-colors"
             >
               {label}
-            </button>
+            </PageLink>
           ))}
         </div>
 
@@ -39,15 +40,15 @@ export function Footer({ onNav }: { onNav: (p: Page) => void }) {
 
         {/* Légal */}
         <div className="flex gap-6 text-[10px] uppercase tracking-[0.15em]">
-          <button onClick={() => onNav("mentions-legales")} className="text-neutral-600 hover:text-gold transition-colors">
+          <PageLink to="mentions-legales" onNav={onNav} className="text-neutral-600 hover:text-gold transition-colors">
             Mentions légales
-          </button>
-          <button onClick={() => onNav("confidentialite")} className="text-neutral-600 hover:text-gold transition-colors">
+          </PageLink>
+          <PageLink to="confidentialite" onNav={onNav} className="text-neutral-600 hover:text-gold transition-colors">
             Confidentialité
-          </button>
-          <button onClick={() => onNav("cgv")} className="text-neutral-600 hover:text-gold transition-colors">
+          </PageLink>
+          <PageLink to="cgv" onNav={onNav} className="text-neutral-600 hover:text-gold transition-colors">
             CGV
-          </button>
+          </PageLink>
         </div>
 
         <div className="gold-divider w-full" />
@@ -62,7 +63,7 @@ export function Footer({ onNav }: { onNav: (p: Page) => void }) {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="h-20 flex items-center justify-center">
-              <img src="/images/IconeVFBusinessS.png" alt="VF Business" className="h-full w-auto object-contain" />
+              <img src="/images/logo.webp" alt="VF Business" className="h-full w-auto object-contain" />
             </div>
             </div>
             <p className="text-xs text-neutral-500 leading-relaxed">
@@ -74,7 +75,7 @@ export function Footer({ onNav }: { onNav: (p: Page) => void }) {
             <div className="text-gold text-[11px] uppercase tracking-[0.25em] mb-4">Navigation</div>
             <ul className="space-y-3 text-xs">
               {([["Accueil", "home"], ["Services", "services"], ["Véhicule", "vehicule"], ["À propos", "about"]] as [string, Page][]).map(([label, id]) => (
-                <li key={id}><button onClick={() => onNav(id)} className="hover:text-gold transition-colors">{label}</button></li>
+                <li key={id}><PageLink to={id} onNav={onNav} className="hover:text-gold transition-colors">{label}</PageLink></li>
               ))}
             </ul>
           </div>
@@ -83,7 +84,7 @@ export function Footer({ onNav }: { onNav: (p: Page) => void }) {
             <div className="text-gold text-[11px] uppercase tracking-[0.25em] mb-4">Services</div>
             <ul className="space-y-3 text-xs">
               {["Transferts aéroports", "Mise à disposition", "Événements & soirées", "Transport pro"].map((s) => (
-                <li key={s}><button onClick={() => onNav("services")} className="hover:text-gold transition-colors">{s}</button></li>
+                <li key={s}><PageLink to="services" onNav={onNav} className="hover:text-gold transition-colors">{s}</PageLink></li>
               ))}
             </ul>
           </div>
@@ -101,7 +102,7 @@ export function Footer({ onNav }: { onNav: (p: Page) => void }) {
             <div className="text-gold text-[11px] uppercase tracking-[0.25em] mb-4">Légal</div>
             <ul className="space-y-3 text-xs">
               {([["Mentions légales", "mentions-legales"], ["Confidentialité", "confidentialite"], ["CGV", "cgv"], ["Cookies", "confidentialite"]] as [string, Page][]).map(([label, id]) => (
-                <li key={label}><button onClick={() => onNav(id)} className="hover:text-gold transition-colors">{label}</button></li>
+                <li key={label}><PageLink to={id} onNav={onNav} className="hover:text-gold transition-colors">{label}</PageLink></li>
               ))}
             </ul>
           </div>
